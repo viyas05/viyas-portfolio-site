@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== THEME COLOURS: change these to restyle the whole site. Format: "R G B" (0-255). ===== */
+:root {
+  --color-ink: 6 10 19;        /* page background */
+  --color-panel: 12 19 34;     /* cards */
+  --color-line: 26 37 64;      /* borders */
+  --color-accent: 34 211 238;  /* cyan highlight */
+  --color-volt: 59 130 246;    /* electric blue */
+  --color-muted: 148 163 184;  /* secondary text */
+  --color-success: 52 211 153; /* "Completed" badge */
+  --color-warning: 251 191 36; /* "In progress" badge */
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ink font-sans text-slate-100 antialiased; }
+section[id] { scroll-margin-top: 5rem; }
+
+/* ===== Reusable component styles (used across the site) ===== */
+@layer components {
+  .eyebrow { @apply font-mono text-xs uppercase tracking-widest text-accent; }
+  .card { @apply rounded-2xl border border-line bg-panel/60 transition-all hover:border-accent/40; }
+  .btn { @apply inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-colors; }
+  .btn-primary { @apply bg-accent text-ink hover:bg-accent/80; }
+  .btn-outline { @apply border border-line hover:border-accent/60; }
+  .tag { @apply rounded-md bg-line/60 px-2.5 py-1 font-mono text-xs text-accent; }
+  .badge { @apply w-fit rounded-full border px-3 py-1 font-mono text-xs; }
+  .badge-success { @apply border-success/40 text-success; }
+  .badge-warning { @apply border-warning/40 text-warning; }
+  .badge-info { @apply border-volt/40 text-blue-300; }
+}
+.circuit-bg {
+  background-image: linear-gradient(rgb(var(--color-accent) / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--color-accent) / .05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
